@@ -1,0 +1,44 @@
+{
+  "window_title": "PIC",
+  "select_image": "Select image",
+  "target_size_mb": "Target size (MB)",
+  "min_quality": "Min quality (0-100)",
+  "step": "Step",
+  "max_width": "Max width (px)",
+  "max_height": "Max height (px)",
+  "output_format": "Output Format",
+  "convert": "Convert",
+  "result_path": "Result path:",
+  "result_quality": "Quality used:",
+  "result_size": "Result size:",
+  "choose_file": "Choose an image file...",
+  "select_language": "Language",
+
+  "language_en": "English | English",
+  "language_ru": "Russian | Russian",
+  "language_fr": "French | French",
+  "language_es": "Spanish | Spanish",
+  "language_zh": "Chinese | Chinese",
+  "language_ar": "Arabic | Arabic",
+
+  "processing": "Processing image, please wait...",
+  "success": "Success",
+  "success_conversion": "Conversion completed successfully!",
+
+  "error": "Error",
+  "error_select_image": "Please select an image first.",
+  "error_target_size": "Invalid target size.",
+  "error_min_quality": "Min quality must be 0-100.",
+  "error_step_invalid": "Step must be a non-negative integer between 0 and 100.",
+  "error_width_invalid": "Width must be a non-negative integer.",
+  "error_height_invalid": "Height must be a non-negative integer.",
+  "file_too_large": "Image cannot be compressed to target size even with minimum quality.",
+  "invalid_format": "Unsupported file format. Use JPEG, PNG, GIF, BMP, TIFF, WebP.",
+  "error_read_file": "Failed to read file.",
+  "error_write_file": "Failed to write result.",
+
+  "info": "About PIC",
+  "info_text": "PIC – Picture Image Converter is a simple offline tool for resizing and compressing images.\n\nYou can load images in the following formats: JPEG, PNG, GIF, BMP, TIFF, WebP.\nYou can convert them to JPEG or PNG. For JPEG, all settings are available: target file size, quality, and step. For PNG, only size adjustment is available (quality is not adjustable because PNG compression is lossless, and target size & step are ignored).\n\nField explanations:\n• Max width / Max height: enter 0 to disable the constraint (original size is kept).\n• Step: the step used to generate the list of qualities for binary search. For example, if Min Quality=50 and Step=10, the algorithm will check qualities 50, 60, 70, 80, 90, 100. The search is binary, so it quickly finds the highest quality that keeps the file size within the target. Smaller step gives more precision but increases conversion time. If set to 0, the default value 2 is used automatically.\n• Target size (MB): enter 0 to ignore the file size limit (no compression by size).\n• Min quality: the lower bound for quality search. The algorithm will never go below this value.\n• If the target size is set, the algorithm will binary-search among possible qualities (from MinQuality to 100 with the given step) to find the highest quality that keeps the file size <= target.\n\nHow dimensions work:\n• If neither width nor height is set (0 for both) – the original resolution is preserved.\n• If only width is set – height is automatically calculated to keep proportions.\n• If only height is set – width is automatically calculated to keep proportions.\n• If both width and height are set – the algorithm first tries to fit the image into both limits without cropping. If that's not possible, priority is given to width (the image is scaled to match the width, and height is recalculated proportionally).\n\nAll processing is done locally, no data is sent anywhere.\n\nThe result is saved in a subfolder 'images_processed_by_the_PIC_program' next to the original file, so you never mix them up.",
+
+  "footer_copyright": "© 2026 CombiningIdeas (PIC – Picture Image Converter). All rights reserved. Licensed under AGPL-3.0."
+}

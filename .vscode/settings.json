@@ -1,0 +1,7 @@
+{
+    "go.toolsEnvVars": {
+        "CGO_ENABLED": "1",
+        "CGO_CFLAGS": "-IC:/TDM-GCC-64/include",
+        "CGO_LDFLAGS": "-LC:/TDM-GCC-64/lib -lglfw3 -lgdi32 -lopengl32 -luser32 -lkernel32 -lwinmm"
+    }
+}

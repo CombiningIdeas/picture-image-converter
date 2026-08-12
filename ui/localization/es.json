@@ -1,0 +1,44 @@
+{
+  "window_title": "PIC",
+  "select_image": "Seleccionar imagen",
+  "target_size_mb": "Tamaño objetivo (MB)",
+  "min_quality": "Calidad mín. (0-100)",
+  "step": "Paso",
+  "max_width": "Ancho máx. (px)",
+  "max_height": "Alto máx. (px)",
+  "output_format": "Formato de salida",
+  "convert": "Convertir",
+  "result_path": "Ruta del resultado:",
+  "result_quality": "Calidad utilizada:",
+  "result_size": "Tamaño del resultado:",
+  "choose_file": "Elija un archivo de imagen...",
+  "select_language": "Idioma",
+  
+  "language_en": "English | Inglés",
+  "language_ru": "Russian | Ruso",
+  "language_fr": "French | Francés",
+  "language_es": "Spanish | Español",
+  "language_zh": "Chinese | Chino",
+  "language_ar": "Arabic | Árabe",
+
+  "processing": "Procesando imagen, por favor espere...",
+  "success": "Éxito",
+  "success_conversion": "¡Conversión exitosa!",
+
+  "error": "Error",
+  "error_select_image": "Por favor, seleccione primero una imagen.",
+  "error_target_size": "Tamaño objetivo no válido.",
+  "error_min_quality": "La calidad mínima debe estar entre 0 y 100.",
+  "error_step_invalid": "El paso debe ser un número entero no negativo entre 0 y 100.",
+  "error_width_invalid": "El ancho debe ser un número entero no negativo.",
+  "error_height_invalid": "La altura debe ser un número entero no negativo.",
+  "file_too_large": "La imagen no se puede comprimir al tamaño objetivo incluso con la calidad mínima.",
+  "invalid_format": "Formato no compatible. Use JPEG, PNG, GIF, BMP, TIFF, WebP.",
+  "error_read_file": "Error al leer el archivo.",
+  "error_write_file": "Error al guardar el resultado.",
+
+  "info": "Acerca de PIC",
+  "info_text": "PIC – Picture Image Converter es una herramienta offline simple para redimensionar y comprimir imágenes.\n\nPuede cargar imágenes en los siguientes formatos: JPEG, PNG, GIF, BMP, TIFF, WebP.\nPuede convertirlas a JPEG o PNG. Para JPEG, todos los ajustes están disponibles: tamaño de archivo objetivo, calidad y paso. Para PNG, solo está disponible el ajuste de tamaño (la calidad no es ajustable porque la compresión PNG es sin pérdidas, y el tamaño objetivo y el paso se ignoran).\n\nExplicaciones de los campos:\n• Ancho máx. / Alto máx.: introduzca 0 para desactivar la restricción (se conserva el tamaño original).\n• Paso: el paso utilizado para generar la lista de calidades para la búsqueda binaria. Por ejemplo, si Calidad mín. = 50 y Paso = 10, el algoritmo verificará calidades 50, 60, 70, 80, 90, 100. La búsqueda es binaria, por lo que encuentra rápidamente la calidad más alta que mantiene el tamaño del archivo dentro del objetivo. Un paso más pequeño da más precisión pero aumenta el tiempo de conversión. Si se establece en 0, se utiliza automáticamente el valor predeterminado 2.\n• Tamaño objetivo (MB): introduzca 0 para ignorar el límite de tamaño de archivo (no se aplica compresión por tamaño).\n• Calidad mín.: el límite inferior para la búsqueda de calidad. El algoritmo nunca bajará de este valor.\n• Si se establece el tamaño objetivo, el algoritmo realizará una búsqueda binaria entre las calidades posibles (desde Calidad mín. hasta 100 con el paso dado) para encontrar la mejor calidad que mantenga el tamaño del archivo <= objetivo.\n\nFuncionamiento de las dimensiones:\n• Si no se establecen ni ancho ni alto (0 para ambos) – se conserva la resolución original.\n• Si solo se establece el ancho – el alto se calcula automáticamente para mantener las proporciones.\n• Si solo se establece el alto – el ancho se calcula automáticamente para mantener las proporciones.\n• Si se establecen tanto ancho como alto – el algoritmo primero intenta ajustar la imagen dentro de ambos límites sin recortar. Si no es posible, se da prioridad al ancho (la imagen se escala para coincidir con el ancho, y el alto se recalcula proporcionalmente).\n\nTodo el procesamiento se realiza localmente, no se envían datos.\n\nEl resultado se guarda en una subcarpeta 'images_processed_by_the_PIC_program' junto al archivo original, para que nunca los mezcle.",
+
+  "footer_copyright": "© 2026 CombiningIdeas (PIC – Picture Image Converter). Todos los derechos reservados. Bajo licencia AGPL-3.0."
+}

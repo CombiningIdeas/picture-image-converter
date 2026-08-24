@@ -64,15 +64,15 @@ picture_image_converter/
 │
 ├── build/
 │   └── picture_image_converter/
-│       ├── pic_v1.0.0
-│       ├── pic_v1.0.0.exe
-│       ├── pic_linux_v1.0.0
+│       ├── pic_v1.0.3.bin
+│       ├── pic_v1.0.3.exe
+│       ├── pic_linux_v1.0.3.bin
 │       └── language.json
 │ 
 ├── result_build/
-│   ├── pic_v1.0.0
-│   ├── pic_v1.0.0.exe
-│   ├── pic_linux_v1.0.0
+│   ├── pic_v1.0.3.bin
+│   ├── pic_v1.0.3.exe
+│   ├── pic_linux_v1.0.3.bin
 │   ├── glfw3.dll
 │   └── language.json
 │
@@ -147,7 +147,7 @@ The simplest way to build PIC on your local machine is to use the provided Makef
 make build
 ```
 
-This will compile the binary and place it in build/picture_image_converter/pic_v1.0.0.
+This will compile the binary and place it in build/picture_image_converter/pic_v1.0.3.bin.
 
 To run the application, use:
 
@@ -158,10 +158,10 @@ make run
 Alternatively, you can run the binary directly:
 
 ```bash
-./build/picture_image_converter/pic_v1.0.0
+./build/picture_image_converter/pic_v1.0.3.bin
 ```
 
-You can also double‑click the binary file (pic_v1.0.0) in your file manager to launch the application, or copy it to any convenient folder and run it from there – no installation required.
+You can also double‑click the binary file (pic_v1.0.3.bin) in your file manager to launch the application, or copy it to any convenient folder and run it from there – no installation required.
 
 ### Building for Linux (64‑bit)
 
@@ -171,7 +171,7 @@ If you are on a different platform but want to build a Linux executable, use:
 make linux
 ```
 
-This will produce a binary named pic_linux_v1.0.0 inside build/picture_image_converter/.
+This will produce a binary named pic_linux_v1.0.3.bin inside build/picture_image_converter/.
 
 You can run it the same way as the locally built binary – using any of the methods mentioned above. No additional installation is required.
 
@@ -242,7 +242,7 @@ $env:GOOS="windows"
 $env:CGO_CFLAGS="-IC:/TDM-GCC-64/include -m64"
 $env:CGO_LDFLAGS="-LC:/TDM-GCC-64/lib -lglfw3 -lgdi32 -lopengl32 -luser32 -lkernel32 -lwinmm -static -static-libgcc -static-libstdc++ -m64 -Wl,--subsystem,windows"
 windres -i icon/app.rc -o cmd/picture_image_converter/app.syso
-go build -v -ldflags="-s -w" -o build/picture_image_converter/pic_v1.0.0.exe ./cmd/picture_image_converter
+go build -v -ldflags="-s -w" -o build/picture_image_converter/pic_v1.0.3.exe ./cmd/picture_image_converter
 del cmd\picture_image_converter\app.syso
 ```
 
@@ -255,7 +255,7 @@ $env:GOOS="windows"
 $env:CGO_CFLAGS="-IC:/TDM-GCC/include -m32"
 $env:CGO_LDFLAGS="-LC:/TDM-GCC/lib -lglfw3 -lgdi32 -lopengl32 -luser32 -lkernel32 -lwinmm -static -static-libgcc -static-libstdc++ -m32 -Wl,--subsystem,windows"
 windres -i icon/app.rc -o cmd/picture_image_converter/app.syso
-go build -v -ldflags="-s -w" -o build/picture_image_converter/pic.exe ./cmd/picture_image_converter
+go build -v -ldflags="-s -w" -o build/picture_image_converter/pic_v1.0.3.exe ./cmd/picture_image_converter
 del cmd\picture_image_converter\app.syso
 ```
 
@@ -265,14 +265,14 @@ The flags -static -static-libgcc -static-libstdc++ ensure that all C runtime and
 5. Run the executable
 
 ```powershell
-.\build\picture_image_converter\pic_v1.0.0.exe
+.\build\picture_image_converter\pic_v1.0.3.exe
 ```
 
-> **Note:** The resulting pic_v1.0.0.exe is statically linked – all libraries are embedded, so no external .dll files are required. See the Static Linking entry in the Glossary for a detailed explanation.
+> **Note:** The resulting pic_v1.0.3.exe is statically linked – all libraries are embedded, so no external .dll files are required. See the Static Linking entry in the Glossary for a detailed explanation.
 
 **First compilation may take a while** – especially if your project is on an older hard drive or your internet connection is unstable. The very ***first build typically*** completes within ***5–15 minutes***, but it can occasionally take longer. Subsequent compilations will be noticeably faster because Go caches compiled packages and dependencies.
 
-You can also double‑click pic_v1.0.0.exe in File Explorer, or move it to any folder and launch it from there – the executable is fully portable.
+You can also double‑click pic_v1.0.3.exe in File Explorer, or move it to any folder and launch it from there – the executable is fully portable.
 
 ⚠️ Important Note About fyne-cross
 This project requires Go 1.25.0 or later.
@@ -335,10 +335,10 @@ You can change this value to match your hardware – if you have plenty of RAM, 
 
 ### `Static Linking` (Self‑Contained Windows Executable)
 
-When building with `-static -static-libgcc -static-libstdc++`, all dependencies (GLFW, GCC runtime, C++ libraries) are embedded directly into `pic_v1.0.0.exe`. The resulting binary **requires no external `.dll` files** – it runs on any Windows system out‑of‑the‑box.
+When building with `-static -static-libgcc -static-libstdc++`, all dependencies (GLFW, GCC runtime, C++ libraries) are embedded directly into `pic_v1.0.3.exe`. The resulting binary **requires no external `.dll` files** – it runs on any Windows system out‑of‑the‑box.
 
 **Why static linking?**  
-- **Portability** – copy `pic_v1.0.0.exe` anywhere, double‑click, and it works – no installation or extra files needed.  
+- **Portability** – copy `pic_v1.0.3.exe` anywhere, double‑click, and it works – no installation or extra files needed.  
 - **No dependency hassle** – users don't need to manage DLLs; distribution is a single, self-contained file.  
 - **Consistency** – the application behaves identically on every machine, since all dependencies are fixed inside the binary.
 
@@ -351,8 +351,8 @@ They are part of `CGO_LDFLAGS` in the Windows build instructions.
 ### What Is `glfw3.dll`?
 
 `glfw3.dll` is a dynamic library used by GLFW (a library for window creation and OpenGL handling).  
-- **Static linking** (our default) → `glfw3.dll` is **not needed** – everything is compiled into `pic_v1.0.0.exe`.  
-- **Dynamic linking** → `glfw3.dll` must be placed in the same folder as `pic_v1.0.0.exe` at runtime.
+- **Static linking** (our default) → `glfw3.dll` is **not needed** – everything is compiled into `pic_v1.0.3.exe`.  
+- **Dynamic linking** → `glfw3.dll` must be placed in the same folder as `pic_v1.0.3.exe` at runtime.
 
 We recommend static linking because it makes distribution and usage much simpler.
 
@@ -377,7 +377,7 @@ Because PIC uses Fyne for its UI, GLFW must be available during the build proces
 
 **Key facts about GLFW in PIC:**
 
-- **Static linking** – we embed GLFW directly into `pic_v1.0.0.exe` so no external `glfw3.dll` is needed.
+- **Static linking** – we embed GLFW directly into `pic_v1.0.3.exe` so no external `glfw3.dll` is needed.
 - **Pre‑compiled binaries** – we download the official Windows package from [glfw.org](https://www.glfw.org/) and copy the headers and static library into TDM‑GCC.
 - **CGO dependency** – GLFW is written in C, so Go needs CGO and a C compiler (TDM‑GCC) to link it.
 

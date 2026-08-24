@@ -2,7 +2,7 @@
 BINARY := pic
 
 # Version suffix
-VERSION := v1.0.0
+VERSION := v1.0.3
 
 # Go command
 GO ?= go
@@ -23,11 +23,12 @@ all: build
 # Build for current OS (uses system's GOOS/GOARCH)
 build:
 	mkdir -p $(PACKAGE_DIR)
-	CGO_ENABLED=$(CGO_ENABLED) $(GO) build -v -o $(PACKAGE_DIR)/$(BINARY)_$(VERSION) ./cmd/picture_image_converter
+	CGO_ENABLED=$(CGO_ENABLED) $(GO) build -v -o $(PACKAGE_DIR)/$(BINARY)_$(VERSION).bin ./cmd/picture_image_converter
+	chmod +x $(PACKAGE_DIR)/$(BINARY)_$(VERSION).bin
 
 # Run the built application
 run:
-	$(PACKAGE_DIR)/$(BINARY)_$(VERSION)
+	$(PACKAGE_DIR)/$(BINARY)_$(VERSION).bin
 
 # Clean built files
 clean:
@@ -43,7 +44,8 @@ rebuild: clean deps build
 # Build for Linux (64-bit)
 linux:
 	mkdir -p $(PACKAGE_DIR)
-	CGO_ENABLED=$(CGO_ENABLED) GOOS=linux GOARCH=amd64 $(GO) build -v -o $(PACKAGE_DIR)/$(BINARY)_linux_$(VERSION) ./cmd/picture_image_converter
+	CGO_ENABLED=$(CGO_ENABLED) GOOS=linux GOARCH=amd64 $(GO) build -v -o $(PACKAGE_DIR)/$(BINARY)_linux_$(VERSION).bin ./cmd/picture_image_converter
+	chmod +x $(PACKAGE_DIR)/$(BINARY)_linux_$(VERSION).bin
 
 # Help
 help:
